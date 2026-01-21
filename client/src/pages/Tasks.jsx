@@ -23,19 +23,27 @@ export default function Tasks({ user }) {
 
   return (
     <div>
-      <h1>Tasks: Penuel Essoh</h1>
-      <h2>Liste des tâches de {user.email}</h2>
-      <input
-        placeholder="Nouvelle tâche"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
-      <button onClick={addTask}>Ajouter</button>
-      <ul>
-        {tasks.map((t) => (
-          <li key={t.id}>{t.title}</li>
-        ))}
-      </ul>
-    </div>
+    <h1 data-cy="tasks-title">Tasks: Penuel Essoh</h1>
+    <h2 data-cy="user-email">Liste des tâches de {user.email}</h2>
+
+    <input
+      data-cy="new-task"
+      placeholder="Nouvelle tâche"
+      value={title}
+      onChange={(e) => setTitle(e.target.value)}
+    />
+
+    <button data-cy="add-task" onClick={addTask}>
+      Ajouter
+    </button>
+
+    <ul>
+      {tasks.map((t) => (
+        <li key={t.id} data-cy="task-item">
+          {t.title}
+        </li>
+      ))}
+    </ul>
+  </div>
   );
 }

@@ -22,20 +22,28 @@ export default function Login({ onLogin }) {
   return (
     <div>
       <h2>Connexion: Penuel Essoh</h2>
+
       <form onSubmit={handleLoginClick}>
         <input
+          data-cy="email"
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
+
         <input
+          data-cy="password"
           placeholder="Mot de passe"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <button type="submit">Se connecter</button>
+
+        <button data-cy="submit" type="submit">
+          Se connecter
+        </button>
       </form>
+
       {error && <p style={{ color: "red" }}>{error}</p>}
     </div>
   );
